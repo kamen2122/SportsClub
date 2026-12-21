@@ -28,10 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
-            button4 = new Button();
             menuStrip1 = new MenuStrip();
             toolStripMenuItem1 = new ToolStripMenuItem();
             toolStripMenuItem5 = new ToolStripMenuItem();
@@ -45,44 +41,12 @@
             toolStripMenuItem12 = new ToolStripMenuItem();
             toolStripMenuItem3 = new ToolStripMenuItem();
             toolStripMenuItem4 = new ToolStripMenuItem();
+            button1 = new Button();
+            button2 = new Button();
+            button3 = new Button();
+            button4 = new Button();
             menuStrip1.SuspendLayout();
             SuspendLayout();
-            // 
-            // button1
-            // 
-            button1.Location = new Point(487, 158);
-            button1.Name = "button1";
-            button1.Size = new Size(324, 100);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(487, 279);
-            button2.Name = "button2";
-            button2.Size = new Size(324, 100);
-            button2.TabIndex = 1;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // button3
-            // 
-            button3.Location = new Point(487, 401);
-            button3.Name = "button3";
-            button3.Size = new Size(324, 100);
-            button3.TabIndex = 2;
-            button3.Text = "button3";
-            button3.UseVisualStyleBackColor = true;
-            // 
-            // button4
-            // 
-            button4.Location = new Point(487, 524);
-            button4.Name = "button4";
-            button4.Size = new Size(324, 100);
-            button4.TabIndex = 3;
-            button4.Text = "button4";
-            button4.UseVisualStyleBackColor = true;
             // 
             // menuStrip1
             // 
@@ -90,7 +54,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1, toolStripMenuItem2, toolStripMenuItem3, toolStripMenuItem4 });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1334, 42);
+            menuStrip1.Size = new Size(1334, 40);
             menuStrip1.TabIndex = 4;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -98,7 +62,7 @@
             // 
             toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItem5, toolStripMenuItem6, toolStripMenuItem7 });
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(248, 38);
+            toolStripMenuItem1.Size = new Size(248, 36);
             toolStripMenuItem1.Text = "toolStripMenuItem1";
             // 
             // toolStripMenuItem5
@@ -123,7 +87,7 @@
             // 
             toolStripMenuItem2.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItem8, toolStripMenuItem9, toolStripMenuItem10, toolStripMenuItem11, toolStripMenuItem12 });
             toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(248, 38);
+            toolStripMenuItem2.Size = new Size(248, 36);
             toolStripMenuItem2.Text = "toolStripMenuItem2";
             // 
             // toolStripMenuItem8
@@ -159,14 +123,54 @@
             // toolStripMenuItem3
             // 
             toolStripMenuItem3.Name = "toolStripMenuItem3";
-            toolStripMenuItem3.Size = new Size(248, 38);
+            toolStripMenuItem3.Size = new Size(248, 36);
             toolStripMenuItem3.Text = "toolStripMenuItem3";
             // 
             // toolStripMenuItem4
             // 
             toolStripMenuItem4.Name = "toolStripMenuItem4";
-            toolStripMenuItem4.Size = new Size(248, 38);
+            toolStripMenuItem4.Size = new Size(248, 36);
             toolStripMenuItem4.Text = "toolStripMenuItem4";
+            // 
+            // button1
+            // 
+            button1.Location = new Point(481, 146);
+            button1.Name = "button1";
+            button1.Size = new Size(324, 100);
+            button1.TabIndex = 4;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(481, 280);
+            button2.Name = "button2";
+            button2.Size = new Size(324, 100);
+            button2.TabIndex = 5;
+            button2.Text = "button2";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += this.button2_Click;
+            // 
+            // button3
+            // 
+            button3.Location = new Point(481, 423);
+            button3.Name = "button3";
+            button3.Size = new Size(324, 100);
+            button3.TabIndex = 6;
+            button3.Text = "button3";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
+            // button4
+            // 
+            button4.Location = new Point(481, 564);
+            button4.Name = "button4";
+            button4.Size = new Size(324, 100);
+            button4.TabIndex = 7;
+            button4.Text = "button4";
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += this.button4_Click;
             // 
             // Form1
             // 
@@ -175,9 +179,9 @@
             ClientSize = new Size(1334, 725);
             Controls.Add(button4);
             Controls.Add(button3);
+            Controls.Add(menuStrip1);
             Controls.Add(button2);
             Controls.Add(button1);
-            Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Form1";
@@ -189,11 +193,6 @@
         }
 
         #endregion
-
-        private Button button1;
-        private Button button2;
-        private Button button3;
-        private Button button4;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem toolStripMenuItem1;
         private ToolStripMenuItem toolStripMenuItem2;
@@ -207,5 +206,9 @@
         private ToolStripMenuItem toolStripMenuItem11;
         private ToolStripMenuItem toolStripMenuItem12;
         private ToolStripMenuItem toolStripMenuItem4;
+        private Button button1;
+        private Button button2;
+        private Button button3;
+        private Button button4;
     }
 }
