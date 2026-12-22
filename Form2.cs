@@ -23,8 +23,7 @@ namespace SportClub
                 clubIdColumn.Visible = false;
             }
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.ClearSelection();
-            dataGridView1.CurrentCell = null;
+           
 
         }
         private void Form2_Load(object sender, EventArgs e)
@@ -107,6 +106,8 @@ namespace SportClub
             Db.DeleteRow("SportsClubs", "ClubID", clubId);
             textBox1.Clear();
             textBox3.Clear();
+            dataGridView1.ClearSelection();
+            dataGridView1.CurrentCell = null;
             DisplayData();
         }
 
@@ -143,6 +144,10 @@ namespace SportClub
             { "City", textBox3.Text.Trim() },
             { "FoundedYear", (int)numericUpDown1.Value }
             }, "ClubID", id);
+                textBox1.Clear();
+                textBox3.Clear();
+                dataGridView1.ClearSelection();
+                dataGridView1.CurrentCell = null;
                 DisplayData();
             }
             catch (Exception ex)

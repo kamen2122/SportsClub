@@ -85,5 +85,13 @@ public class Db
             }
         }
     }
-
+    public static int Execute(string query)
+    {
+        using (SqlConnection connection = new SqlConnection(ConnectionString))
+        using (SqlCommand command = new SqlCommand(query, connection))
+        {
+            connection.Open();
+            return command.ExecuteNonQuery();
+        }
+    }
 }

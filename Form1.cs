@@ -48,7 +48,7 @@ namespace SportClub
                     MessageBox.Show("Няма въведени състезатели. Моля, добавете поне един състезател преди да добавяте състезателни резултати.", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                OpenForm(new Form3());
+                OpenForm(new Form4());
 
             }
             catch (Exception ex)
