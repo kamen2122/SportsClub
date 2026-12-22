@@ -1,5 +1,8 @@
 ﻿using Microsoft.Data.SqlClient;
 using System;
+using System.Data;
+using System.Data.Common;
+using System.Text;
 
 
 
@@ -17,6 +20,70 @@ public class Db
             connection.Open();
             return (int)command.ExecuteScalar();
         }
-    }
-}
 
+    }
+    public static DataTable GetTable(string query)
+    {
+        using (SqlConnection connection = new SqlConnection(ConnectionString))
+        {
+            using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
+            {
+                DataTable table = new DataTable();
+                adapter.Fill(table);
+                return table;
+
+            }
+        }
+    }
+    public static void AddRow(string tableName, Dictionary<string, object> values)
+    {
+        using (SqlConnection connection = new SqlConnection(ConnectionString))
+        {
+            connection.Open();
+            string columns = string.Join(", ", values.Keys);
+            string parameters = string.Join(", ", values.Keys.Select(k => "@" + k));
+            string query = $"INSERT INTO {tableName} ({columns}) VALUES ({parameters})";
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                foreach (var kvp in values)
+                {
+                    command.Parameters.AddWithValue("@" + kvp.Key, kvp.Value);
+                }
+                command.ExecuteNonQuery();
+            }
+        }
+    }
+
+    public static void UpdateRow(string tableName, Dictionary<string, object> values,
+                             string idColumn, int id)
+    {
+        using (SqlConnection connection = new SqlConnection(ConnectionString))
+        {
+            string setClause = string.Join(", ", values.Keys.Select(k => $"{k} = @{k}"));
+            string query = $"UPDATE {tableName} SET {setClause} WHERE {idColumn} = @id";
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                foreach (var kvp in values)
+                    command.Parameters.AddWithValue("@" + kvp.Key, kvp.Value ?? DBNull.Value);
+                command.Parameters.AddWithValue("@id", id);
+                connection.Open();
+                command.ExecuteNonQuery();
+            }
+        }
+    }
+
+    public static void DeleteRow(string tableName, string idColumn, int id)
+    {
+        using (SqlConnection connection = new SqlConnection(ConnectionString))
+        {
+            using (SqlCommand command = new SqlCommand(
+             $"DELETE FROM {tableName} WHERE {idColumn} = @id", connection))
+            {
+                command.Parameters.AddWithValue("@id", id);
+                connection.Open();
+                command.ExecuteNonQuery();
+            }
+        }
+    }
+
+}
