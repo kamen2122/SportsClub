@@ -1,11 +1,12 @@
 namespace SportClub
 {
-    
+
     public partial class Form1 : Form
     {
         public Form1()
         {
             InitializeComponent();
+            SportClubTheme.Apply(this);
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -15,13 +16,7 @@ namespace SportClub
             button2.Text = "Състезатели";
             button3.Text = "Състезателни резултати";
             button4.Text = "Изход";
-            toolStripMenuItem1.Text = "Търсене";
-            toolStripMenuItem2.Text = "Справки";
-            toolStripMenuItem3.Text = "Изчисление на точки";
-            toolStripMenuItem4.Text = "Графика";
-            toolStripMenuItem5.Text = "Клуб";
-            toolStripMenuItem6.Text = "Състезател";
-            toolStripMenuItem7.Text = "Състезание";
+            toolStripMenuItem1.Text = "Още опции";
 
         }
         private void OpenForm(Form form)
@@ -59,12 +54,13 @@ namespace SportClub
         }
         private void button2_Click(object sender, EventArgs e)
         {
-            try {
+            try
+            {
                 if (Db.CountRows("SportsClubs") == 0)
                 {
                     MessageBox.Show("Няма въведени спортни клубове. Моля, добавете поне един спортен клуб преди да добавяте състезатели.", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
-                 }
+                }
                 OpenForm(new Form3());
             }
             catch (Exception ex)
@@ -75,6 +71,26 @@ namespace SportClub
         private void button4_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void toolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            if(Db.CountRows("SportsClubs") == 0)
+            {
+                MessageBox.Show("Няма въведени спортни клубове. Моля, добавете поне един спортен клуб преди да добавяте състезатели.", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            else if (Db.CountRows("Athletes") == 0)
+            {
+                MessageBox.Show("Няма въведени състезатели. Моля, добавете поне един състезател преди да добавяте състезателни резултати.", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            else if( Db.CountRows("CompetitionResults") == 0)
+            {
+                MessageBox.Show("Няма въведени състезателни резултати. Моля, добавете поне един състезателен резултат преди да генерирате отчети.", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            OpenForm(new FormReports());
         }
     }
 }

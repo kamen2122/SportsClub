@@ -13,6 +13,7 @@ namespace SportClub
         public Form3()
         {
             InitializeComponent();
+            SportClubTheme.Apply(this);
         }
         private void DisplayData()
         {
