@@ -23,7 +23,8 @@ namespace SportClub
                 clubIdColumn.Visible = false;
             }
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
+            dataGridView1.ClearSelection();
+            dataGridView1.CurrentCell = null;
 
         }
         private void Form2_Load(object sender, EventArgs e)

@@ -23,11 +23,6 @@ namespace SportClub
             toolStripMenuItem6.Text = "Състезател";
             toolStripMenuItem7.Text = "Състезание";
 
-
-
-
-
-
         }
         private void OpenForm(Form form)
         {
@@ -41,8 +36,6 @@ namespace SportClub
         private void button1_Click(object sender, EventArgs e)
         {
             OpenForm(new Form2());
-
-
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -55,7 +48,7 @@ namespace SportClub
                     MessageBox.Show("Няма въведени състезатели. Моля, добавете поне един състезател преди да добавяте състезателни резултати.", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                OpenForm(new Form2());
+                OpenForm(new Form3());
 
             }
             catch (Exception ex)
@@ -72,7 +65,7 @@ namespace SportClub
                     MessageBox.Show("Няма въведени спортни клубове. Моля, добавете поне един спортен клуб преди да добавяте състезатели.", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                  }
-                OpenForm(new Form2());
+                OpenForm(new Form3());
             }
             catch (Exception ex)
             {
