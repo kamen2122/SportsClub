@@ -18,27 +18,17 @@ namespace SportClub
         public void DisplayData(bool showCalculated)
         {
             dataGridView1.DataSource = Db.GetTable(
-                @"SELECT r.ResultID,r.AthleteID, a.FirstName, a.LastName, r.CompetitionName,
-                 r.CompetitionDate, r.ResultValue, r.Position, r.Points
+                @"SELECT r.ResultID,r.AthleteID, a.FirstName AS [Име], a.LastName AS [Фамилия], r.CompetitionName AS [Състезание],
+                 r.CompetitionDate AS [Дата], r.ResultValue AS [Резултат], r.Position AS [Място], r.Points AS [Точки]
           FROM CompetitionResults r
           JOIN Athletes a ON r.AthleteID = a.AthleteID
           ORDER BY r.ResultID");
 
             HideColumn("ResultID");
             HideColumn("AthleteID");
-            dataGridView1.Columns["Position"].Visible = showCalculated;
-            dataGridView1.Columns["Points"].Visible = showCalculated;
-            dataGridView1.Columns["FirstName"].HeaderText = "Име";
-            dataGridView1.Columns["LastName"].HeaderText = "Фамилия";
-            dataGridView1.Columns["CompetitionName"].HeaderText = "Състезание";
-            dataGridView1.Columns["CompetitionDate"].HeaderText = "Дата";
-            dataGridView1.Columns["ResultValue"].HeaderText = "Резултат";
-            dataGridView1.Columns["Position"].HeaderText = "Място";
-            dataGridView1.Columns["Points"].HeaderText = "Точки";
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersHeightSizeMode =
-                DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         }
 
         private void HideColumn(string name)
@@ -67,6 +57,7 @@ namespace SportClub
             DisplayData(false);
 
         }
+        // Метод за проверка на празни полета
         public bool CheckForEmptyFields()
         {
             if (string.IsNullOrWhiteSpace(textBox1.Text))
@@ -76,6 +67,7 @@ namespace SportClub
             }
             return true;
         }
+        // Метод за добавяне на нов резултат
         private void button1_Click(object sender, EventArgs e)
         {
             if (!CheckForEmptyFields())
@@ -101,6 +93,7 @@ namespace SportClub
 
 
         }
+        // Метод за селектиране на ред от DataGridView
 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -108,11 +101,12 @@ namespace SportClub
             {
                 DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
                 cmbAthletes.SelectedValue = row.Cells["AthleteID"].Value;
-                textBox1.Text = row.Cells["CompetitionName"].Value.ToString();
-                dateTimePicker1.Value = Convert.ToDateTime(row.Cells["CompetitionDate"].Value);
-                numericUpDown1.Value = Convert.ToDecimal(row.Cells["ResultValue"].Value);
+                textBox1.Text = row.Cells["Състезание"].Value?.ToString();
+                dateTimePicker1.Value = Convert.ToDateTime(row.Cells["Дата"].Value);
+                numericUpDown1.Value = Convert.ToDecimal(row.Cells["Резултат"].Value);
             }
         }
+        // Метод за редактиране на съществуващ резултат
         private void button2_Click(object sender, EventArgs e)
         {
             if (dataGridView1.CurrentRow == null)
@@ -141,7 +135,7 @@ namespace SportClub
             }
 
         }
-
+        // Метод за изтриване на резултат
         private void button3_Click(object sender, EventArgs e)
         {
             if (dataGridView1.CurrentRow == null)
@@ -162,11 +156,12 @@ namespace SportClub
                 MessageBox.Show("Грешка при изтриване на резултат: " + ex.Message, "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
+        // Метод за изчисляване на точки и класиране
         private void button4_Click(object sender, EventArgs e)
         {
             try
             {
+                
                 int rows = Db.Execute(
                     @"WITH Ranked AS
               (

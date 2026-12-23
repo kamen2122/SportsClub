@@ -11,7 +11,7 @@ public class Db
     public static string ConnectionString =
         @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=SportsClub;Integrated Security=True;TrustServerCertificate=True";
 
-    // Връща броя редове в таблицата
+    // връща броя на редовете в дадена таблица
     public static int CountRows(string tableName)
     {
         using (SqlConnection connection = new SqlConnection(ConnectionString))
@@ -22,6 +22,7 @@ public class Db
         }
 
     }
+    // връща таблица с резултатите от дадена заявка
     public static DataTable GetTable(string query)
     {
         using (SqlConnection connection = new SqlConnection(ConnectionString))
@@ -35,6 +36,7 @@ public class Db
             }
         }
     }
+    // добавя ред в дадена таблица
     public static void AddRow(string tableName, Dictionary<string, object> values)
     {
         using (SqlConnection connection = new SqlConnection(ConnectionString))
@@ -53,7 +55,7 @@ public class Db
             }
         }
     }
-
+    // актуализира ред в дадена таблица
     public static void UpdateRow(string tableName, Dictionary<string, object> values,
                              string idColumn, int id)
     {
@@ -71,7 +73,7 @@ public class Db
             }
         }
     }
-
+    // изтрива ред от дадена таблица
     public static void DeleteRow(string tableName, string idColumn, int id)
     {
         using (SqlConnection connection = new SqlConnection(ConnectionString))
@@ -85,6 +87,7 @@ public class Db
             }
         }
     }
+    // изпълнява произволна SQL заявка и връща броя на засегнатите редове
     public static int Execute(string query)
     {
         using (SqlConnection connection = new SqlConnection(ConnectionString))

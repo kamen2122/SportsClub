@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
+            btnAdd = new Button();
             button2 = new Button();
             button3 = new Button();
             button4 = new Button();
@@ -45,15 +45,15 @@
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
             SuspendLayout();
             // 
-            // button1
+            // btnAdd
             // 
-            button1.Location = new Point(37, 158);
-            button1.Name = "button1";
-            button1.Size = new Size(141, 54);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            btnAdd.Location = new Point(37, 158);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(141, 54);
+            btnAdd.TabIndex = 0;
+            btnAdd.Text = "Добавяне";
+            btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.Click += btnAdd_Click;
             // 
             // button2
             // 
@@ -61,7 +61,7 @@
             button2.Name = "button2";
             button2.Size = new Size(141, 54);
             button2.TabIndex = 1;
-            button2.Text = "button2";
+            button2.Text = "Редактиране";
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
@@ -71,7 +71,7 @@
             button3.Name = "button3";
             button3.Size = new Size(141, 54);
             button3.TabIndex = 2;
-            button3.Text = "button3";
+            button3.Text = "Изтриване";
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
             // 
@@ -81,7 +81,7 @@
             button4.Name = "button4";
             button4.Size = new Size(141, 54);
             button4.TabIndex = 3;
-            button4.Text = "button4";
+            button4.Text = "Назад";
             button4.UseVisualStyleBackColor = true;
             button4.Click += button4_Click;
             // 
@@ -181,7 +181,7 @@
             Controls.Add(button4);
             Controls.Add(button3);
             Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(btnAdd);
             Name = "Form2";
             Text = "Form2";
             Load += Form2_Load;
@@ -193,7 +193,7 @@
 
         #endregion
 
-        private Button button1;
+        private Button btnAdd;
         private Button button2;
         private Button button3;
         private Button button4;

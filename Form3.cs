@@ -18,10 +18,10 @@ namespace SportClub
         private void DisplayData()
         {
             dataGridView1.DataSource = Db.GetTable(
-                @"SELECT a.AthleteID, a.ClubID, c.ClubName,
-                 a.FirstName, a.LastName, a.BirthDate, a.Category
-          FROM Athletes a
-          JOIN SportsClubs c ON a.ClubID = c.ClubID");
+                @"SELECT a.AthleteID , a.ClubID, c.ClubName AS [Спортен клуб],
+                 a.FirstName AS [Първо име], a.LastName AS [Фамилия], a.BirthDate AS [Дата на раждане], a.Category AS [Категория]
+                  FROM Athletes a
+                  JOIN SportsClubs c ON a.ClubID = c.ClubID");
 
             foreach (string name in new[] { "AthleteID", "ClubID" })
             {
@@ -63,20 +63,25 @@ namespace SportClub
             DisplayData();
 
         }
+        // Метод за селектиране на ред от DataGridView
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-
-            if (e.RowIndex >= 0)
+            if (dataGridView1.CurrentRow != null)
             {
-                DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
-                cmbClub.SelectedValue = row.Cells["ClubID"].Value;
-                textBox1.Text = row.Cells["FirstName"].Value.ToString();
-                textBox3.Text = row.Cells["LastName"].Value.ToString();
-                dateTimePicker1.Value = Convert.ToDateTime(row.Cells["BirthDate"].Value);
-                comboBox2.SelectedItem = row.Cells["Category"].Value.ToString();
+                if (e.RowIndex >= 0)
+                {
+
+                    DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
+                    
+                    cmbClub.SelectedValue = row.Cells["ClubID"].Value;
+                    textBox1.Text = row.Cells["Първо име"].Value?.ToString()?? string.Empty;
+                    textBox3.Text = row.Cells["Фамилия"].Value?.ToString()?? string.Empty;
+                    dateTimePicker1.Value = Convert.ToDateTime(row.Cells["Дата на раждане"].Value);
+                    comboBox2.SelectedItem = row.Cells["Категория"].Value?.ToString() ?? string.Empty;
+                }
             }
         }
-
+        // Метод за попълване на полетата
         private void button1_Click(object sender, EventArgs e)
         {
             if (!CheckForEmptyFields())
@@ -104,6 +109,7 @@ namespace SportClub
 
             }
         }
+        // Метод за редактиране на съществуващ състезател
         private void button2_Click(object sender, EventArgs e)
         {
             if (dataGridView1.CurrentRow == null)
@@ -135,6 +141,7 @@ namespace SportClub
 
             }
         }
+        // Метод за изтриване на състезател
         private void button3_Click(object sender, EventArgs e)
         {
             if (dataGridView1.CurrentRow == null)

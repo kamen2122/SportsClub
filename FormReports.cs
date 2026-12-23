@@ -72,11 +72,14 @@ namespace SportClub
                      r.ResultValue AS [Резултат], r.Position AS [Място], r.Points AS [Точки]
               FROM CompetitionResults r
               JOIN Athletes a ON r.AthleteID = a.AthleteID
-              WHERE r.CompetitionName LIKE @text AND r.CompetitionDate = @date";
+              WHERE r.CompetitionName LIKE @text
+              AND (@date IS NULL OR r.CompetitionDate = @date)";
             try
             {
+                string dateValue = dateTimePicker1.Checked ? "N'" + 
+                    dateTimePicker1.Value.ToString("yyyy-MM-dd") + "'" : "NULL";
                 dataGridView1.DataSource = Db.GetTable(query.Replace("@text", "N'%" + searchValue + "%'")
-                    .Replace("@date", "N'" + dateTimePicker1.Value.ToString("yyyy-MM-dd") + "'"));
+                    .Replace("@date", dateValue));
             }
             catch (Exception ex)
             {

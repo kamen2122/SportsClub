@@ -15,6 +15,7 @@ namespace SportClub
             InitializeComponent();
             SportClubTheme.Apply(this);
         }
+        // Метод за показване на данните в DataGridView
         private void DisplayData()
         {
             dataGridView1.DataSource = Db.GetTable("SELECT * FROM SportsClubs");
@@ -29,7 +30,8 @@ namespace SportClub
         }
         private void Form2_Load(object sender, EventArgs e)
         {
-            button1.Text = "Добавяне";
+            this.Text = "Управление на спортни клубове";
+            btnAdd.Text = "Добавяне";
             button2.Text = "Редактиране";
             button3.Text = "Изтриване";
             button4.Text = "Назад";
@@ -65,14 +67,15 @@ namespace SportClub
             return true;
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        // Метод за добавяне на нов спортен клуб
+        private void btnAdd_Click(object sender, EventArgs e)
         {
             if (!CheckForEmptyFields())
             {
                 return;
             }
             try
-            {
+            { // Dictionary за съхраняване на стойностите за добавяне
                 Dictionary<string, object> values = new Dictionary<string, object>
             {
                 { "ClubName", textBox1.Text.Trim() },
@@ -137,7 +140,23 @@ namespace SportClub
             }
             try
             {
-                int id = (int)dataGridView1.CurrentRow.Cells["ClubID"].Value;
+                int id = 0;
+                if (dataGridView1.CurrentRow != null)
+                {
+                    
+                    var cellValue = dataGridView1.CurrentRow.Cells["ClubID"].Value;
+
+                    if (cellValue != null && cellValue != DBNull.Value)
+                    {
+                         id = (int)cellValue;
+                        // Използвай id
+                    }
+                    else
+                    {
+                        MessageBox.Show("ClubID не съдържа валидна стойност!");
+                    }
+                }
+
                 Db.UpdateRow("SportsClubs", new Dictionary<string, object>
             {
             { "ClubName", textBox1.Text.Trim() },
